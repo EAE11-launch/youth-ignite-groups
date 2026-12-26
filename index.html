@@ -24,7 +24,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <!-- Youth Ignite Atmospheric Wave Background -->
@@ -35,6 +35,17 @@
   </div>
 
   <main class="shell">
+    <!-- Top Back to Delegates Schedule Bar -->
+    <div class="top-nav-bar">
+      <a class="back-schedule-btn" href="https://youth-ignite-delegates.vercel.app/">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back to Camp Schedule</span>
+      </a>
+    </div>
+
     <!-- Top Brand Header -->
     <header class="hero-header">
       <div class="brand-row">
@@ -54,8 +65,7 @@
       <!-- Live Camp Stats Pill Strip -->
       <div class="stat-strip" id="stat-strip" aria-label="Camp grouping summary">
         <span class="stat-pill"><strong id="stat-groups">35</strong> Small Groups</span>
-        <span class="stat-pill"><strong id="stat-leaders">37</strong> Leaders</span>
-        <span class="stat-pill"><strong id="stat-delegates">265</strong> Delegates</span>
+        <span class="stat-pill"><strong id="stat-leaders">37</strong> Small Group Leaders</span>
       </div>
     </header>
 
@@ -188,16 +198,14 @@
         <strong>YOUTH IGNITE 2026</strong> &bull; MOMENTUM IN MOTION: UNSTOPPABLE
       </div>
       <div class="footer-links">
-        <a href="https://youth-ignite-delegates.vercel.app/" target="_blank" rel="noopener noreferrer">Delegate Schedule</a>
-        <span aria-hidden="true">&bull;</span>
-        <a href="https://youth-ignite-media.vercel.app/" target="_blank" rel="noopener noreferrer">Media Team Hub</a>
+        <a href="https://youth-ignite-delegates.vercel.app/">&larr; Back to Delegates Schedule</a>
       </div>
     </footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied!</div>
 
-  <script src="./groups-data.js?v=1"></script>
-  <script src="./app.js?v=1"></script>
+  <script src="./groups-data.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

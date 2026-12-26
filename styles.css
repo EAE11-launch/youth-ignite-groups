@@ -113,6 +113,42 @@ body {
   padding: 28px 0 56px;
 }
 
+/* Top Back-to-Schedule Navigation Bar */
+.top-nav-bar {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+.back-schedule-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(8, 196, 232, 0.14);
+  border: 1px solid rgba(8, 196, 232, 0.48);
+  color: #dff9ff;
+  font-family: var(--font-geo);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.back-schedule-btn:hover,
+.back-schedule-btn:focus-visible {
+  transform: translateX(-2px);
+  background: rgba(8, 196, 232, 0.24);
+  border-color: var(--cyan-bright);
+  box-shadow: 0 8px 22px rgba(8, 196, 232, 0.22);
+  color: #ffffff;
+}
+
 /* Header */
 .hero-header {
   text-align: center;

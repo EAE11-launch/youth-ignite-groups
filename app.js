@@ -11,7 +11,6 @@
   const els = {
     statGroups: document.getElementById('stat-groups'),
     statLeaders: document.getElementById('stat-leaders'),
-    statDelegates: document.getElementById('stat-delegates'),
     tabFind: document.getElementById('tab-find'),
     tabBrowse: document.getElementById('tab-browse'),
     panelFind: document.getElementById('panel-find'),
@@ -267,7 +266,7 @@
         <p>
           Church: <strong>${escapeHtml(person.church || '—')}</strong><br />
           Your small group assignment is currently pending (${escapeHtml(person.note || 'confirming details')}).
-          Please stop by the <strong>On-Site Registration Desk</strong> on December 28 (8:00 AM – 9:30 AM) so we can assign your Small Group right away!
+          Please stop by the <strong>On-Site Registration Desk</strong> so we can assign your Small Group right away!
         </p>
         <button type="button" class="pill-btn pill-btn--ghost" id="btn-reset-pending">Search Another Name</button>
       </div>
@@ -704,7 +703,6 @@
   // Init stats + deep link (?q=... or ?group=...)
   if (els.statGroups) els.statGroups.textContent = String(DATA.totalGroups || (DATA.groups || []).length);
   if (els.statLeaders) els.statLeaders.textContent = String(DATA.totalLeaders || 0);
-  if (els.statDelegates) els.statDelegates.textContent = String(DATA.totalMembers || 0);
 
   const params = new URLSearchParams(location.search);
   const qParam = params.get('q');
