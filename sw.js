@@ -1,8 +1,8 @@
-const CACHE_NAME = 'yi-groups-v1';
+const CACHE_NAME = 'yi-groups-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=2',
+  './styles.css?v=5',
   './groups-data.js?v=2',
   './app.js?v=3',
   './bg-waves.jpg',

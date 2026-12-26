@@ -1091,3 +1091,232 @@ body {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   OBSIDIAN STUDIO EDITORIAL + LIQUID MIRROR GLASS OVERHAUL (v5)
+   ========================================================================== */
+
+:root {
+  --bg: #090a0c;
+  --surface: rgba(15, 17, 22, 0.88);
+  --surface-strong: rgba(18, 21, 27, 0.96);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-hi: rgba(255, 255, 255, 0.18);
+  --text: #f4f5f7;
+  --text-soft: #cfd4de;
+  --muted: #8c93a2;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-geo: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: #090a0c !important;
+  color: var(--text) !important;
+  font-family: var(--font-body) !important;
+}
+
+/* Restraint on backdrop: remove halftone dots and tone down wave glow to calm obsidian */
+.halftone,
+.halftone--tr {
+  display: none !important;
+}
+
+.stage-bg {
+  background: #090a0c !important;
+}
+
+.stage-waves {
+  opacity: 0.24 !important;
+  filter: saturate(0.55) brightness(0.75) !important;
+}
+
+.stage-vignette {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% -12%, rgba(255, 255, 255, 0.05), transparent 72%),
+    linear-gradient(180deg, rgba(9, 10, 12, 0.88) 0%, rgba(9, 10, 12, 0.65) 55%, rgba(9, 10, 12, 0.72) 100%) !important;
+}
+
+/* Clean Editorial Header */
+.eyebrow {
+  font-family: var(--font-mono) !important;
+  color: #8c93a2 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.hero-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.04em !important;
+  font-weight: 700 !important;
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.stat-pill {
+  font-family: var(--font-mono) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--border-hi) !important;
+  color: #cfd4de !important;
+}
+
+/* Liquid Mirror Glass Buttons & Tabs */
+.back-schedule-btn,
+.mode-tab,
+.pill-btn,
+.match-btn,
+.dir-card {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.22s ease !important;
+}
+
+.back-schedule-btn::before,
+.mode-tab::before,
+.pill-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 48%, transparent 56%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.back-schedule-btn,
+.pill-btn,
+.pill-btn--ghost {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%) !important;
+  color: #e4e7ee !important;
+  font-family: var(--font-display) !important;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28) !important;
+}
+
+.back-schedule-btn:hover,
+.pill-btn:hover,
+.pill-btn--ghost:hover {
+  color: #ffffff !important;
+  transform: translateY(-1.5px) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+.pill-btn--primary,
+.pill-btn--cyan {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.15) 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3) !important;
+}
+
+.pill-btn--primary:hover,
+.pill-btn--cyan:hover {
+  border-color: rgba(255, 255, 255, 0.58) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(255, 255, 255, 0.2) 100%) !important;
+}
+
+.mode-tabs {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid var(--border-hi) !important;
+  border-radius: 999px !important;
+  padding: 4px !important;
+}
+
+.mode-tab {
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #9da4b2 !important;
+  font-family: var(--font-display) !important;
+}
+
+.mode-tab.is-active {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7) !important;
+}
+
+.search-box {
+  background: rgba(16, 18, 24, 0.86) !important;
+  border: 1px solid var(--border-hi) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.search-box:focus-within {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 0 3px rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Assignment Card & Directory Cards (Clean Hairline Studio Surfaces) */
+.assignment-card,
+.welcome-card,
+.pending-card,
+.empty-card {
+  background: rgba(16, 18, 24, 0.88) !important;
+  border: 1px solid var(--border-hi) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.assignment-card::before {
+  display: none !important;
+}
+
+.match-btn,
+.dir-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.match-btn:hover,
+.dir-card:hover {
+  transform: translateY(-1.5px) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+}
+
+.group-name-big,
+.dir-name {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.group-num-tag,
+.dir-num,
+.roster-num,
+.match-group-pill {
+  font-family: var(--font-mono) !important;
+}
+
+.footer {
+  border-top: 1px solid var(--border) !important;
+}
