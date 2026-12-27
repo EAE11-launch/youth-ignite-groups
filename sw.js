@@ -1,10 +1,10 @@
-const CACHE_NAME = 'yi-groups-v202612270312';
+const CACHE_NAME = 'yi-groups-v202612270840';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css?v=6',
   './groups-data.js?v=202612270312',
-  './app.js?v=3',
+  './app.js?v=4',
   './bg-waves.jpg',
   './favicon.svg'
 ];
@@ -28,6 +28,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>

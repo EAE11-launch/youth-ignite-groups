@@ -6,7 +6,35 @@
 'use strict';
 
 (function () {
-  const DATA = window.YI_GROUPS_DATA || { groups: [], pending: [] };
+  const CLOUD_CACHE_KEY = 'yi_groups_cloud_cache_v1';
+  let DATA = window.YI_GROUPS_DATA || { groups: [], pending: [] };
+  let currentFingerprint = '';
+
+  function dataFingerprint(d) {
+    try {
+      return JSON.stringify({
+        groups: (d && d.groups) || [],
+        pending: (d && d.pending) || [],
+      });
+    } catch (_) {
+      return '';
+    }
+  }
+
+  // Restore cached cloud snapshot if present and valid so repeat offline opens stay up-to-date
+  try {
+    const cachedRaw = localStorage.getItem(CLOUD_CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && Array.isArray(cached.groups) && cached.groups.length > 0) {
+        const bakedDate = String(DATA.updatedAt || '');
+        const cachedDate = String(cached.updatedAt || '');
+        if (cachedDate >= bakedDate) {
+          DATA = cached;
+        }
+      }
+    }
+  } catch (_) {}
 
   const els = {
     statGroups: document.getElementById('stat-groups'),
@@ -86,69 +114,81 @@
   const groupByNum = new Map();
   const peopleIndex = [];
 
-  (DATA.groups || []).forEach((g) => {
-    groupByNum.set(g.num, g);
+  function rebuildIndex(dataset) {
+    DATA = dataset || { groups: [], pending: [] };
+    currentFingerprint = dataFingerprint(DATA);
+    groupByNum.clear();
+    peopleIndex.length = 0;
 
-    (g.leaders || []).forEach((ldr, idx) => {
-      const nName = norm(ldr.name);
-      const sName = stripTitle(ldr.name);
-      peopleIndex.push({
-        id: `ldr-${g.num}-${idx}`,
-        kind: 'leader',
-        roleLabel: g.leaders.length > 1 ? 'Co-Leader' : 'Small Group Leader',
-        name: ldr.name,
-        church: ldr.church || '',
-        designation: 'Small Group Leader',
-        groupNum: g.num,
-        groupName: g.name,
-        nName,
-        sName,
-        tokens: sName.split(' ').filter(Boolean),
-        nChurch: norm(ldr.church),
-        nGroup: norm(`group ${g.num} ${String(g.num).padStart(2, '0')} ${g.name}`),
+    (DATA.groups || []).forEach((g) => {
+      groupByNum.set(g.num, g);
+
+      (g.leaders || []).forEach((ldr, idx) => {
+        const nName = norm(ldr.name);
+        const sName = stripTitle(ldr.name);
+        peopleIndex.push({
+          id: `ldr-${g.num}-${idx}`,
+          kind: 'leader',
+          roleLabel: g.leaders.length > 1 ? 'Co-Leader' : 'Small Group Leader',
+          name: ldr.name,
+          church: ldr.church || '',
+          designation: 'Small Group Leader',
+          groupNum: g.num,
+          groupName: g.name,
+          nName,
+          sName,
+          tokens: sName.split(' ').filter(Boolean),
+          nChurch: norm(ldr.church),
+          nGroup: norm(`group ${g.num} ${String(g.num).padStart(2, '0')} ${g.name}`),
+        });
+      });
+
+      (g.members || []).forEach((m, idx) => {
+        const nName = norm(m.name);
+        peopleIndex.push({
+          id: `mem-${g.num}-${idx}`,
+          kind: 'delegate',
+          roleLabel: m.designation && m.designation.toLowerCase() === 'volunteer' ? 'Volunteer' : 'Delegate',
+          name: m.name,
+          church: m.church || '',
+          designation: m.designation || 'Youth',
+          note: m.note || '',
+          groupNum: g.num,
+          groupName: g.name,
+          nName,
+          sName: nName,
+          tokens: nName.split(' ').filter(Boolean),
+          nChurch: norm(m.church),
+          nGroup: norm(`group ${g.num} ${String(g.num).padStart(2, '0')} ${g.name}`),
+        });
       });
     });
 
-    (g.members || []).forEach((m, idx) => {
-      const nName = norm(m.name);
+    (DATA.pending || []).forEach((p, idx) => {
+      const nName = norm(p.name);
       peopleIndex.push({
-        id: `mem-${g.num}-${idx}`,
-        kind: 'delegate',
-        roleLabel: m.designation && m.designation.toLowerCase() === 'volunteer' ? 'Volunteer' : 'Delegate',
-        name: m.name,
-        church: m.church || '',
-        designation: m.designation || 'Youth',
-        note: m.note || '',
-        groupNum: g.num,
-        groupName: g.name,
+        id: `pend-${idx}`,
+        kind: 'pending',
+        roleLabel: 'Pending Assignment',
+        name: p.name,
+        church: p.church || '',
+        designation: p.designation || 'Youth',
+        note: p.note || 'Pending age',
+        groupNum: null,
+        groupName: '',
         nName,
         sName: nName,
         tokens: nName.split(' ').filter(Boolean),
-        nChurch: norm(m.church),
-        nGroup: norm(`group ${g.num} ${String(g.num).padStart(2, '0')} ${g.name}`),
+        nChurch: norm(p.church),
+        nGroup: '',
       });
     });
-  });
 
-  (DATA.pending || []).forEach((p, idx) => {
-    const nName = norm(p.name);
-    peopleIndex.push({
-      id: `pend-${idx}`,
-      kind: 'pending',
-      roleLabel: 'Pending Assignment',
-      name: p.name,
-      church: p.church || '',
-      designation: p.designation || 'Youth',
-      note: p.note || 'Pending age',
-      groupNum: null,
-      groupName: '',
-      nName,
-      sName: nName,
-      tokens: nName.split(' ').filter(Boolean),
-      nChurch: norm(p.church),
-      nGroup: '',
-    });
-  });
+    if (els.statGroups) els.statGroups.textContent = String(DATA.totalGroups || (DATA.groups || []).length);
+    if (els.statLeaders) els.statLeaders.textContent = String(DATA.totalLeaders || 0);
+  }
+
+  rebuildIndex(DATA);
 
   function scorePerson(p, qNorm, qTokens) {
     if (!qNorm) return 0;
@@ -724,6 +764,39 @@
   if (gf && gf.rel !== 'stylesheet') {
     gf.rel = 'stylesheet';
   }
+
+  // Live Cloud Sync: silently fetch latest Google Sheet data via Vercel Edge-cached /api/groups
+  // Zero latency on first paint (static groups-data.js renders immediately), updates live within 60s of any sheet edit.
+  (async function syncFromCloud() {
+    try {
+      const res = await fetch('./api/groups', { headers: { Accept: 'application/json' } });
+      if (!res.ok) return;
+      const live = await res.json();
+      if (!live || !Array.isArray(live.groups) || live.groups.length === 0) return;
+
+      try {
+        localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify(live));
+      } catch (_) {}
+
+      const nextFp = dataFingerprint(live);
+      if (nextFp && nextFp !== currentFingerprint) {
+        rebuildIndex(live);
+        if (!els.panelBrowse.hidden) {
+          renderGroupsDirectory(els.browseFilter.value);
+        } else if (els.searchInput.value.trim()) {
+          runSearch(els.searchInput.value);
+        } else {
+          const pNow = new URLSearchParams(location.search);
+          const gNow = pNow.get('group');
+          if (gNow && groupByNum.has(parseInt(gNow, 10))) {
+            renderGroupCard(groupByNum.get(parseInt(gNow, 10)), null);
+          }
+        }
+      }
+    } catch (_) {
+      // Offline or fallback: static groups-data.js / cached snapshot stays active seamlessly
+    }
+  })();
 
   // Register offline-first Service Worker for instant 0ms repeat opens
   if ('serviceWorker' in navigator) {
